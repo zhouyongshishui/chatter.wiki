@@ -8,7 +8,6 @@
 |corpsecre |是	|管理组的凭证密钥
 
 ### 2、获取签名 一般由服务端获取传给前端，流程如下：
-⑤⑥⑦⑧⑨⑩
 #### ①获取AccessToken（AccessToken是企业号的全局唯一票据，调用接口时需携带AccessToken）
     https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=id&corpsecret=secrect
 #### ②获得jsapi_ticket（有效期7200秒，开发者必须在自己的服务全局缓存jsapi_ticket）
@@ -24,3 +23,23 @@
 签名用的noncestr和timestamp必须与wx.config中的nonceStr和timestamp相同。
 签名用的url必须是调用JS接口页面的完整URL。
 出于安全考虑，开发者必须在服务器端实现签名的逻辑。
+
+### 引入JS文件
+	http://res.wx.qq.com/open/js/jweixin-1.2.0.js
+### 通过config接口注入权限验证配置，所有需要使用JS-SDK的页面必须先注入配置信息，否则将无法调用
+	wx.config({
+	    debug: true, // 开启调试模式,调用的所有api的返回值会在客户端alert出来，若要查看传入的参数，可以在pc端打开，参数信息会通过log打出，仅在pc端时才会打印。
+	    appId: '', // 必填，企业号的唯一标识，此处填写企业号corpid
+	    timestamp: , // 必填，生成签名的时间戳
+	    nonceStr: '', // 必填，生成签名的随机串
+	    signature: '',// 必填，签名，见附录1
+	    jsApiList: [] // 必填，需要使用的JS接口列表，所有JS接口列表见附录2
+	});
+### 通过ready接口处理成功验证
+	wx.ready(function(){
+
+	});
+### 通过error接口处理失败验证
+	wx.error(function(res){
+		
+	});
